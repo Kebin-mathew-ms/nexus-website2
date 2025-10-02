@@ -1,0 +1,149 @@
+.footer-container {
+  background-color: #ffffff;
+  padding: 60px 40px 20px;
+  color: #333;
+  font-family: Arial, sans-serif;
+  
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 40px;
+ 
+}
+
+.footer-logo img {
+  width: 200px;
+  height: auto;
+  margin-bottom: 10px;
+  
+}
+
+.footer-logo span {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #004b8d;
+}
+
+.footer-links {
+  display: flex;
+  gap: 80px;
+}
+
+.links-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-top:50px ;
+}
+
+.links-column li {
+  margin-bottom: 10px;
+}
+
+.links-column a {
+  text-decoration: none;
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.links-column a:hover {
+  text-decoration: underline;
+}
+
+.footer-newsletter {
+  text-align: right;
+  line-height: 1.3;
+}
+
+.footer-newsletter h3 {
+  font-size: 1.6rem;
+  color: #003366;
+  margin-bottom: 5px;
+}
+
+.footer-newsletter p {
+  color: #278a6d;
+  margin-top: 0;
+}
+
+.subscribe-form {
+  display: flex;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.subscribe-form input {
+  border: none;
+  padding: 10px;
+  flex-grow: 1;
+}
+
+.subscribe-form button {
+  background-color: #128c9e;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.footer-bottom {
+  text-align: left;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #ccc;
+  max-width: 1200px;
+  margin: 40px auto 0;
+  font-size: 0.9rem;
+  color: #777;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .footer-logo, .footer-links, .footer-newsletter {
+    margin-bottom: 30px;
+    width: 100%;
+    align-items: center;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .links-column {
+    width: 100%;
+  }
+
+  .links-column ul {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+  }
+  
+  .footer-newsletter {
+    text-align: center;
+  }
+
+  .subscribe-form {
+    width: 100%;
+  }
+}

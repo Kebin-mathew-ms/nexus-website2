@@ -1,0 +1,85 @@
+.card {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 100px 35px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  max-width: 400px;
+  margin: 20px;
+  text-align: left;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* New: Lifts the entire card on hover, but no rotation */
+.card:hover {
+  transform: translateY(-10px); 
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.quoteIcon {
+  font-size: 9rem;
+  line-height: 1;
+  font-weight: 700;
+  color: #003366;
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  /* Keep the initial rotation for the quote symbol's appearance */
+  transform: rotate(180deg); 
+  opacity: 1;
+  user-select: none;
+  z-index: 1;
+  transition: transform 0.3s ease-in-out; /* Add transition for smooth skewing */
+}
+
+/* Corrected Hover Effect for the quote icon */
+
+
+.cardContent {
+  position: relative;
+  z-index: 2;
+  /* Add transition for text movement */
+  transition: transform 0.3s ease-in-out; 
+}
+
+/* Corrected Hover Effect for text content */
+.card:hover .cardContent {
+  transform: translateY(-15px); /* Moves the text content up */
+}
+
+.quoteText {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.authorSection {
+  display: flex;
+  align-items: center;
+  margin-top: 40px;
+  line-height: 1.5;
+}
+
+
+
+.authorInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.authorName {
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.authorTitle {
+  font-size: 0.875rem;
+  color: #777;
+  margin: 0;
+}

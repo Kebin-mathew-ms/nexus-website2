@@ -1,0 +1,280 @@
+/* Basic color variables */
+:root {
+  --bg-dark: #f9f4f4;
+  --text-light: #111010;
+  --text-muted: #aaaaaa;
+  --primary-color: #007bff; /* Blue for the button/accents */
+  --card-bg-1: #008899; /* Teal color for mail card */
+  --card-bg-2: #cc9966; /* Brownish color for map card */
+}
+
+/* Page Container */
+.contactPage {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+}
+
+
+
+/* ======================= SECTION 1: FORM ======================= */
+
+.formSection {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 20px;
+  gap: 60px;
+  
+}
+
+.formContent {
+  flex: 1;
+  padding-right: 40px;
+  
+}
+
+.mainTitle {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  
+}
+
+.subtitleLine {
+  display: block; /* Pushes 'our creation' to a new line */
+}
+
+.titleCatchphrase {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 300;
+  color: var(--text-muted);
+}
+
+.formContainer {
+  flex: 1;
+  min-width: 300px;
+  background-color: #ffffff;
+}
+
+.contactForm input,
+.contactForm textarea {
+  width: 100%;
+  padding: 10px 0;
+  margin-bottom: 30px;
+  margin-left: 10px;
+  margin-top: 30px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--text-muted);
+  color: var(--text-light);
+  font-size: 1rem;
+  transition: border-bottom-color 0.3s;
+}
+
+.contactForm input:focus,
+.contactForm textarea:focus {
+  outline: none;
+  border-bottom-color: var(--primary-color);
+}
+
+.contactForm textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.privacyCheckbox {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 30px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.privacyCheckbox input {
+  width: auto;
+  margin-right: 10px;
+  margin-top: 5px;
+}
+
+.submitButton {
+  background-color: #1d93a4;
+  color: #ffffff;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-left: 10px;
+  margin-bottom: 20px;
+}
+
+.submitButton:hover {
+  background-color: #198fa0;
+}
+
+.statusMessage {
+  margin-top: 15px;
+  font-size: 1rem;
+  color: #4CAF50; /* Green for success */
+}
+
+
+/* ======================= SECTION 2: OFFLINE CARDS ======================= */
+
+.offlineSection {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+.offlineHeader {
+  margin-bottom: 50px;
+  text-align: left;
+}
+
+.offlineHeader h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 15px;
+}
+
+.offlineHeader p {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 500px;
+}
+
+.cardsContainer {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.infoCard {
+  flex: 1;
+  min-width: 250px;
+  background-color: var(--card-bg-1);
+  padding: 40px;
+  border-radius: 8px;
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  transition: transform 0.3s;
+  margin-top: 70px;
+}
+
+.infoCard:hover {
+    transform: translateY(-5px);
+}
+
+.cardIconBox {
+    margin-bottom: 20px;
+}
+
+.cardIconBox svg {
+    width: 60px;
+    height: 60px;
+    stroke: var(--text-light);
+}
+
+.cardTitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.cardEmail {
+    font-size: 0.9rem;
+    color: #ffffff;
+}
+
+.locationCard {
+    flex: 2;
+    min-width: 100px;
+    background-color: #eae7e7;
+    padding: 30px;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; /* Changed to column to stack elements vertically */
+    /* Adjust alignment to place text at the top */
+    align-items: flex-start; 
+    justify-content: flex-start;
+    margin-left: 50px;
+}
+
+.locationImage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+}
+
+.locationText {
+    position: relative;
+    z-index: 10;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-light);
+    -webkit-text-stroke: 1px var(--text-light);
+    color: transparent;
+    /* Adjust margin to add some space from the top */
+    margin-top: 10px;
+}
+
+
+/* ======================= RESPONSIVENESS ======================= */
+
+@media (max-width: 900px) {
+  .formSection {
+    flex-direction: column;
+    padding: 40px 20px;
+    gap: 30px;
+  }
+  .formContent {
+    padding-right: 0;
+  }
+  .mainTitle {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 600px) {
+    .cardsContainer {
+        flex-direction: column;
+    }
+    .locationCard {
+        min-height: 300px;
+    }
+    .locationText {
+        font-size: 3rem;
+    }
+}
+
+/* Other styles for your card... */
+
+.cardIconBox {
+  margin-bottom: 20px;
+}
+
+.cardIconImage {
+  
+  display: block; /* Ensures transform works consistently */
+  /* Add this line to slant the image */
+  transform: rotate(-7deg); /* Adjust the degree value (e.g., 5deg, 10deg) as needed */
+  transition: transform 0.3s ease; /* Optional: for a smooth transition */
+}

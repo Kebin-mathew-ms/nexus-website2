@@ -1,0 +1,226 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #F8F8F8;
+  color: #333;
+}
+
+h1, h2 {
+  font-weight: bold;
+}
+
+img {
+  max-width: 100%;
+}
+/* Collaborate Button */
+.collaborate-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px; /* space between text & arrow */
+  position: relative;
+  font-weight: bold !important;
+  text-transform: none !important;
+  background: #0a9396 !important;
+  color: white !important;
+  padding: 8px 20px !important;
+  border-radius: 10px !important;
+  transition: all 0.3s ease-in-out;
+  overflow: hidden;
+}
+
+.collaborate-btn:hover {
+  background: #007f82 !important;
+}
+
+/* Text shift effect */
+.collaborate-btn .text {
+  display: inline-block;
+  transition: transform 0.3s ease-in-out;
+}
+
+.collaborate-btn:hover .text {
+  transform: translateX(-5px); /* move text slightly left */
+}
+
+/* Arrow effect */
+.collaborate-btn .arrow {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease-in-out;
+}
+
+.collaborate-btn:hover .arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+:root{
+  --primary: #128c9e;
+  --text: #ffffff;
+}
+
+/* Container */
+/* Container */
+.container {
+  /* This is the crucial change */
+  width: 100%;
+  
+  /* Use padding for internal spacing, not margin */
+  padding: 20px;
+  
+  /* The rest of the properties are good to keep */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+/* Card */
+.card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--primary);
+  border-radius: 10px;
+  padding: clamp(20px, 4vw, 40px);
+  transition: transform .45s ease, box-shadow .45s ease;
+  color: var(--text);
+  overflow: hidden;
+  box-sizing: border-box;
+  gap: clamp(20px, 6vw, 120px);
+   width: 100%;
+  /* remove hard left/right margins (handled by container) */
+}
+
+/* Left large stroked label (GT, TS, etc.) */
+.left-block {
+  font-weight: 1000;
+  color: transparent;                    /* stroked text look */
+  -webkit-text-stroke: 3px #ffffff;
+  line-height: 1;
+  flex: 0 0 auto;
+  width: clamp(100px, 50vw, 220px);       /* fixed-ish width that scales */
+   margin-left: 100px;
+ text-align: right;
+  font-size: clamp(2.8rem, 10vw, 9rem);  /* responsive size */
+  transition: transform .7s ease;
+  cursor: default;
+  user-select: none;
+  margin: 10;
+  box-sizing: border-box;
+  
+}
+
+/* Right block (title + list) */
+.right-block {
+  flex: 1 1 auto;
+  color: var(--text);
+  font-size: clamp(1rem, 2.2vw, 1.7rem);
+  transition: transform .7s ease, margin .7s ease;
+  box-sizing: border-box;
+   
+}
+
+
+/* Hover effects only for hover-capable devices (desktop) */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+  }
+  .card:hover .left-block {
+    transform: scale(1.4);
+  }
+  /* Use translate instead of changing margins (smoother & safer) */
+  .card:hover .right-block {
+    transform: translateX(50px);
+  }
+}
+
+/* Mobile / small screens: stack vertically and reduce sizes */
+@media (max-width: 700px) {
+  .card {
+    flex-direction: column;
+    align-items: flex-start; /* left align content for readability */
+    padding: clamp(13px, 4vw, 20px);
+  }
+
+  .left-block {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+    font-size: clamp(3rem, 10vw, 6rem);
+    -webkit-text-stroke: 2px #ffffff;
+  }
+
+  .right-block {
+    width: 100%;
+    margin-top: 8px;
+    transform: none !important; /* cancel hover translate on mobile */
+  }
+
+  .right-block ul {
+    padding-left: 20px;
+  }
+}
+
+/* Small aesthetic tweaks */
+.right-block h2 {
+  margin: 0 0 6px 0;
+  font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+}
+
+.right-block ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: clamp(0.9rem, 1.9vw, 1rem);
+  color: rgba(255,255,255,0.95);
+  line-height: 1.8;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .card, .left-block, .right-block {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+
+/* testimonial home*/
+
+/* HomePage.css */
+
+.testimonials-section {
+  padding: 60px 20px;
+  background-color: #f8f8f8;
+  text-align: left;
+  margin-left: 30px;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #003366;
+  
+}
+
+.cards-container {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  /* Align items to the top by default */
+  align-items: flex-start;
+}
+
+/* This is the key change */
+.cards-container > :nth-child(2) {
+  /* Aligns the second card to the flex container's end (bottom) */
+  align-self: flex-end;
+  margin-top: 100px;
+}

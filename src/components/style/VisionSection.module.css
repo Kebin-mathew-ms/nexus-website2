@@ -1,0 +1,76 @@
+.visionSection {
+  padding: 80px 5%;
+  background-color: #fff;
+  text-align: center;
+}
+
+.sectionTitle {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 50px;
+  color:#003366;
+}
+
+.cardsContainer {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Crucial for staggering effect */
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.visionCard {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 10px;
+  max-width: 350px;
+  text-align: left;
+}
+
+.cardNumber {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  color: #ccc;
+  line-height: 1;
+  margin-bottom: 10px;
+  color: #979696;
+}
+
+.cardTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color:#003366;
+}
+
+.cardText {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Staggered effect */
+.card1 {
+  align-self: flex-start;
+}
+.card2 {
+   align-self: center;
+  /* Add margin to create more space above and below the card */
+  margin-top: 60px; /* Adjust this value as needed */
+  margin-bottom: 60px;
+}
+.card3 {
+  align-self: flex-end;
+}
+
+@media (max-width: 768px) {
+  .cardsContainer {
+    flex-direction: column;
+    align-items: center;
+  }
+  .visionCard {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 20px;
+    align-self: center !important; /* Force align to center on mobile */
+  }
+}
